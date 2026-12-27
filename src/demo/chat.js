@@ -9,6 +9,7 @@ const TYPING_MS = 900;
 const READ_MS = 1300;
 const SLOW_TAP_MS = 1100;
 const READING_PX = 24;
+const EDIT_MS = 260;
 
 const SENT_STAMP = '<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span>';
 const NOTICE_HEADER =
@@ -60,9 +61,24 @@ export function createChat(chat, scenes) {
     if (!reducedMotion) for (const amount of message.querySelectorAll("[data-count]")) countUp(amount);
   };
 
-  const send = async (message, signal, { byItself }) => {
+  /** Swaps the newest card for its new version, in its own place, as the bot does after a tap or a reply. */
+  const edit = async (message, signal) => {
+    const card = [...track.querySelectorAll(".from-bot")].at(-1);
+    if (!reducedMotion) await tap(card.querySelector("[data-tap]"), signal, SLOW_TAP_MS);
+    const heightBefore = track.offsetHeight;
+    const bubbleBefore = card.querySelector(".bubble").offsetHeight;
+    card.replaceWith(message);
+    if (scrolledUp() > READING_PX) {
+      history.scrollTop -= track.offsetHeight - heightBefore;
+    } else if (!reducedMotion) {
+      const bubble = message.querySelector(".bubble");
+      const height = [bubbleBefore, bubble.offsetHeight].map((px) => `${px}px`);
+      bubble.animate({ height, overflow: ["clip", "clip"] }, { duration: EDIT_MS, easing: "ease-out" });
+    }
+  };
+
+  const send = async (message, signal) => {
     if (message.hasAttribute("data-typed") && !reducedMotion) {
-      if (byItself) await tap(track.querySelector(".chat-message:last-child > .bubble-action"), signal, SLOW_TAP_MS);
       await typeOut(screen.querySelector(".chat-input"), message.querySelector(".bubble").firstChild.textContent, signal);
     }
     show(message);
@@ -72,12 +88,14 @@ export function createChat(chat, scenes) {
     if (!options.byItself) toNewest();
     const messages = [...scenes.content.querySelector(`[data-scene="${name}"]`).children].map(prepare);
     for (const message of messages) {
-      const fromBot = message.classList.contains("from-bot");
+      const edits = message.hasAttribute("data-edits");
+      const fromBot = message.classList.contains("from-bot") && !edits;
       // Time to read the last message before the next thing happens; replies bring their own pause
       if (message !== messages[0] && !fromBot) await wait(READ_MS, signal);
-      if (fromBot) await reply(message, signal);
+      if (edits) await edit(message, signal);
+      else if (fromBot) await reply(message, signal);
       else if (message.classList.contains("notice")) await showNotice(screen, message, signal);
-      else await send(message, signal, options);
+      else await send(message, signal);
     }
   };
 }

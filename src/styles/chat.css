@@ -144,18 +144,35 @@
   width: 1.5em;
   height: 0.9em;
 }
-.bubble-action {
-  position: relative;
-  width: 100%;
+/* A card's buttons, only for show: the chips and quick replies drive the demo */
+.card-buttons {
+  display: flex;
+  gap: 0.25rem;
   margin-top: 0.25rem;
-  border-radius: 0.75rem;
-  background: var(--color-raised);
-  min-height: 1.75rem;
-  text-align: center;
-  outline: none;
   font-size: 11.5px;
   font-weight: 500;
   color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+}
+.card-buttons span {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 1.75rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--color-raised);
+  padding-inline: 0.5rem;
+  white-space: nowrap;
+}
+/* The card a message replies to */
+.bubble[data-quote]::before {
+  content: attr(data-quote);
+  display: block;
+  margin-block: 0.125rem 0.25rem;
+  border-left: 2px solid var(--color-brand);
+  padding-left: 0.375rem;
+  font-size: 11px;
+  opacity: 0.75;
 }
 .typing {
   display: inline-flex;

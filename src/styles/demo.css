@@ -21,6 +21,12 @@
   padding: 0.25rem 1.5rem;
   scrollbar-width: none;
 }
+/* Fades out at both edges, so it is clear there is more to scroll to */
+@media (width < 64rem) {
+  .chips {
+    mask: linear-gradient(to right, transparent, #000 2.5rem calc(100% - 2.5rem), transparent);
+  }
+}
 .chips-track {
   display: flex;
   flex: none;
@@ -98,8 +104,7 @@
   scale: 0.95;
 }
 .chip:focus-visible,
-.quick-replies button:focus-visible,
-.bubble-action:focus-visible {
+.quick-replies button:focus-visible {
   box-shadow: 0 0 0 2px var(--color-ink);
 }
 @media (width >= 64rem) {
@@ -140,14 +145,14 @@
     padding-inline: 1.25rem;
     font-size: 16px;
   }
-  .chips-left .chip:nth-child(even of :not(.chip-ask)) {
+  .chips-left .chip:nth-child(even of :not(.chip-narrow)) {
     margin-right: 2.5rem;
   }
-  .chips-right .chip:nth-child(even of :not(.chip-ask)) {
+  .chips-right .chip:nth-child(even of :not(.chip-narrow)) {
     margin-left: 2.5rem;
   }
   .chips-side[aria-hidden],
-  .chip-ask {
+  .chip-narrow {
     display: none;
   }
 }

@@ -76,7 +76,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.375rem;
-  padding: 0.4375rem 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+  padding: 0.4375rem 0.5rem max(1rem, env(safe-area-inset-bottom));
   background: var(--color-surface);
 }
 /* Small screens ask from the chip row instead */

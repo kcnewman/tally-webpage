@@ -45,7 +45,7 @@
       <symbol id="icon-money-in" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4 16v4h16v-4" /></symbol>
       <symbol id="icon-bills" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9.5 8.5h5M9.5 12.5h5" /></symbol>
       <symbol id="icon-cash" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M6.5 12h.01M17.5 12h.01" /></symbol>
-      <symbol id="icon-owed" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5M15.5 5.7a3 3 0 0 1 0 5.6M17 13.9c2.2.7 3.5 2.5 3.5 5.1" /></symbol>
+      <symbol id="icon-balance" viewBox="0 0 24 24"><path d="M4 9.5 12 4l8 5.500zM6.5 13v4M12 13v4M17.500 13v4M4 20.500h16" /></symbol>
       <symbol id="icon-fees" viewBox="0 0 24 24"><path d="M18 6 6 18" /><circle cx="7.5" cy="7.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" /></symbol>
       <symbol id="icon-summary" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5v-5M12 16.5V5M17 16.5V9" /></symbol>
       <symbol id="icon-food" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0zM8.5 20h7M9 8c0-1.5 1.2-1.5 1.2-3M13.5 8c0-1.5 1.2-1.5 1.2-3" /></symbol>
@@ -104,27 +104,28 @@
             Try now
           </button>
         </div>
+        <p class="reveal on-touch mt-3 text-[12.5px] text-mute" style="--delay: 560ms">Set up once in about five minutes, then spend as usual</p>
 
         <p class="reveal mt-3 max-md:short:hidden text-[11.5px] whitespace-nowrap text-mute sm:text-[12.5px]" style="--delay: 600ms">
-          Works with <b class="font-semibold text-ink/80">MTN MoMo</b>, <b class="font-semibold text-ink/80">Telecel Cash</b> and <b class="font-semibold text-ink/80">Ecobank</b>
+          Works with <b class="font-semibold text-ink/80">MTN MoMo</b>, <b class="font-semibold text-ink/80">Telecel Cash</b> and <b class="font-semibold text-ink/80">your bank</b>
         </p>
         <div class="reveal demo" style="--delay: 680ms; --rise-distance: 80px">
           <div class="demo-glow" aria-hidden="true"></div>
 
-          <div class="chips" role="group" aria-label="See how tally reads each kind of payment">
+          <div class="chips" role="group" aria-label="See how Afua reads each kind of payment">
             <div class="chips-track">
               <div class="chips-side chips-left">
                 <button type="button" class="chip" data-play="payments"><svg class="icon" aria-hidden="true"><use href="#icon-payments" /></svg><span>Payments</span></button>
-                <button type="button" class="chip" data-play="transfers"><svg class="icon" aria-hidden="true"><use href="#icon-transfers" /></svg><span>Transfers</span></button>
-                <button type="button" class="chip chip-ask" data-play="summary"><svg class="icon" aria-hidden="true"><use href="#icon-summary" /></svg><span>Summary</span></button>
+                <button type="button" class="chip" data-play="transfers"><svg class="icon" aria-hidden="true"><use href="#icon-transfers" /></svg><span>Sent money</span></button>
+                <button type="button" class="chip chip-ask chip-narrow" data-play="summary"><svg class="icon" aria-hidden="true"><use href="#icon-summary" /></svg><span>Summary</span></button>
                 <button type="button" class="chip" data-play="money-in"><svg class="icon" aria-hidden="true"><use href="#icon-money-in" /></svg><span>Money in</span></button>
                 <button type="button" class="chip" data-play="bills"><svg class="icon" aria-hidden="true"><use href="#icon-bills" /></svg><span>Airtime &amp; bills</span></button>
-                <button type="button" class="chip chip-ask" data-play="food"><svg class="icon" aria-hidden="true"><use href="#icon-food" /></svg><span>Food spend</span></button>
+                <button type="button" class="chip chip-ask chip-narrow" data-play="food"><svg class="icon" aria-hidden="true"><use href="#icon-food" /></svg><span>Food spend</span></button>
               </div>
               <div class="chips-side chips-right">
                 <button type="button" class="chip" data-play="cash"><svg class="icon" aria-hidden="true"><use href="#icon-cash" /></svg><span>Cash out</span></button>
-                <button type="button" class="chip" data-play="owed"><svg class="icon" aria-hidden="true"><use href="#icon-owed" /></svg><span>Who owes you</span></button>
-                <button type="button" class="chip chip-ask" data-play="budget"><svg class="icon" aria-hidden="true"><use href="#icon-budget" /></svg><span>Set budget</span></button>
+                <button type="button" class="chip chip-ask" data-play="balance"><svg class="icon" aria-hidden="true"><use href="#icon-balance" /></svg><span>Balance</span></button>
+                <button type="button" class="chip chip-ask chip-narrow" data-play="budget"><svg class="icon" aria-hidden="true"><use href="#icon-budget" /></svg><span>Set budget</span></button>
                 <button type="button" class="chip" data-play="fees"><svg class="icon" aria-hidden="true"><use href="#icon-fees" /></svg><span>Fees</span></button>
               </div>
             </div>
@@ -144,9 +145,9 @@
                 <div class="chat-header" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
                   <span class="chat-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 6v12M10.5 6v12M14 6v12M17.5 6v12M4 15.5 20.5 8.5" /></svg></span>
-                  <span><b>tally</b><small class="status-idle">bot</small><small class="status-typing">typing…</small></span>
+                  <span><b>Afua</b><small class="status-idle">bot</small><small class="status-typing">typing…</small></span>
                 </div>
-                <div class="chat" role="log" aria-live="off" aria-relevant="additions" aria-label="Example chat with tally"></div>
+                <div class="chat" role="log" aria-live="off" aria-relevant="additions" aria-label="Example chat with Afua"></div>
                 <div class="chat-input" aria-hidden="true">
                   <span>Message</span>
                   <div class="chat-input-end">
@@ -154,7 +155,7 @@
                     <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5.5M6 11.500l6-6 6 6" /></svg></span>
                   </div>
                 </div>
-                <div class="quick-replies" role="group" aria-label="Ask tally">
+                <div class="quick-replies" role="group" aria-label="Ask Afua">
                   <button type="button" data-play="food">Food spend</button>
                   <button type="button" data-play="summary">/summary</button>
                   <button type="button" data-play="budget">Set budget</button>
@@ -171,11 +172,9 @@
     <template id="scenes">
       <div data-scene="payments">
         <div class="notice"><p>Your <mark>payment</mark> of <mark>GHS 35.00</mark> to <mark>ESI ENTERPRISE</mark> has been completed. Your new balance: GHS 1,332.00. Fee was GHS 0.00. Financial Transaction Id: 4820017763.</p></div>
-        <div class="chat-message from-bot"><div class="bubble"><p>💸 <mark><b data-count>GH₵35</b></mark> to <mark>Esi Enterprise</mark></p><p class="text-mute italic"><mark>Paid</mark> at <time></time></p></div><button type="button" class="bubble-action" data-play="file">🏷 What for?</button></div>
-      </div>
-      <div data-scene="file">
-        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">food, waakye with Kofi</div></div>
-        <div class="chat-message from-bot"><div class="bubble">Filed under 🍲 Food ✅</div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p>#1 💸 <mark><b data-count>GH₵35</b></mark> to <mark>Esi Enterprise</mark></p><p class="text-mute italic"><mark>Paid</mark> at <time></time></p></div><div class="card-buttons" aria-hidden="true"><span>More</span></div></div>
+        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine" data-quote="#1 💸 GH₵35 to Esi Enterprise">food, waakye with Kofi<span class="reaction">👍</span></div></div>
+        <div class="chat-message from-bot" data-edits><div class="bubble"><p>#1 💸 <b>GH₵35</b> to Esi Enterprise</p><p class="text-mute italic">Paid at <time></time>, <mark>🍲 Food</mark></p><p>📝 <mark>food, waakye with Kofi</mark></p></div><div class="card-buttons" aria-hidden="true"><span>More</span></div></div>
       </div>
       <div data-scene="where">
         <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">Where did all my money go?</div></div>
@@ -183,32 +182,29 @@
       </div>
       <div data-scene="transfers">
         <div class="notice"><p><mark>Payment made</mark> for <mark>GHS 50.00</mark> to <mark>AMA OWUSU</mark> Current Balance: GHS 1,282.00. Reference: lunch. Transaction ID: 4820018124. Fee charged: GHS0.00.</p></div>
-        <div class="chat-message from-bot"><div class="bubble"><p>💸 <mark><b data-count>GH₵50</b></mark> to <mark>Ama Owusu</mark></p><p class="text-mute italic"><mark>Sent</mark> at <time></time></p></div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p>#2 💸 <mark><b data-count>GH₵50</b></mark> to <mark>Ama Owusu</mark></p><p class="text-mute italic"><mark>Sent</mark> at <time></time></p></div><div class="card-buttons" aria-hidden="true"><span>More</span></div></div>
       </div>
       <div data-scene="money-in">
         <div class="notice"><p><mark>Payment received</mark> for <mark>GHS 1,200.00</mark> from <mark>KWAME MENSAH</mark>. Current Balance: GHS 2,532.00. Reference: rent. Transaction ID: 4820019350.</p></div>
-        <div class="chat-message from-bot"><div class="bubble"><p>💰 <mark><b data-count>GH₵1,200</b></mark> from <mark>Kwame Mensah</mark></p><p class="text-mute italic"><mark>Received</mark> at <time></time></p></div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p>#3 💰 <mark><b data-count>GH₵1,200</b></mark> from <mark>Kwame Mensah</mark></p><p class="text-mute italic"><mark>Received</mark> at <time></time></p></div><div class="card-buttons" aria-hidden="true"><span>More</span></div></div>
       </div>
       <div data-scene="bills">
         <div class="notice"><p><mark>Payment</mark> for <mark>GHS20.00</mark> to <mark>MTN BUNDLE</mark>. Current Balance: GHS 1,312.00. Transaction Id: 4820020417. Fee charged: GHS0.00.</p></div>
-        <div class="chat-message from-bot"><div class="bubble"><p>🧾 <mark><b data-count>GH₵20</b></mark> to <mark>Data bundle</mark></p><p class="text-mute italic"><mark>Airtime &amp; bills</mark>, <time></time></p></div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p>#4 🧾 <mark><b data-count>GH₵20</b></mark> to <mark>Data bundle</mark></p><p class="text-mute italic"><mark>Airtime &amp; bills</mark> at <time></time></p></div><div class="card-buttons" aria-hidden="true"><span>More</span></div></div>
       </div>
       <div data-scene="cash">
         <div class="notice"><p><mark>Cash Out</mark> made for <mark>GHS300.00</mark> to <mark>ADOM VENTURES</mark>. Current Balance: GHS 1,032.00. Financial Transaction Id: 4820021588. Fee charged: GHS3.00.</p></div>
-        <div class="chat-message from-bot"><div class="bubble"><p>🏧 <mark><b data-count>GH₵300</b></mark> at <mark>Adom Ventures</mark></p><p class="text-mute italic"><mark>Cash out</mark> at <time></time>, fee GH₵3</p><p>💵 GH₵300 not logged yet</p><p class="mt-2">Reply with what it went on.</p></div></div>
-        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">20 trotro, 50 waakye</div></div>
-        <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Cash logged 💵</p><p class="mt-2">🚕 <b data-count>GH₵20</b> Transport, trotro</p><p>🍲 <b data-count>GH₵50</b> Food, waakye</p><p class="mt-2"><mark><b data-count>GH₵230</b></mark> of your GH₵300 cash isn't logged yet.</p></div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p>#5 🏧 <mark><b data-count>GH₵300</b></mark> at <mark>Adom Ventures</mark></p><p class="text-mute italic"><mark>Withdrawn</mark> at <time></time>, fee GH₵3</p><p class="mt-2">💵 Cash on hand: <b>GH₵300</b></p><p>What did you spend it on? Reply like <i>20 trotro, 50 waakye</i>.</p></div><div class="card-buttons" aria-hidden="true"><span>🙈 All spent</span><span>More</span></div></div>
+        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine" data-quote="#5 🏧 GH₵300 at Adom Ventures">20 trotro, 50 waakye<span class="reaction">👍</span></div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Cash logged 💵</p><p class="mt-2">🚕 <b data-count>GH₵20</b> Transport, trotro</p><p>🍲 <b data-count>GH₵50</b> Food, waakye</p><p class="mt-2">💵 You have <mark><b data-count>GH₵230</b></mark> cash on hand.</p></div><div class="card-buttons" aria-hidden="true"><span>↩️ Undo</span></div></div>
       </div>
-      <div data-scene="owed">
-        <div class="notice"><p><mark>Payment made</mark> for <mark>GHS 60.00</mark> to <mark>MAAME KITCHEN</mark> Current Balance: GHS 1,272.00. Reference: lunch. Transaction ID: 4820023316. Fee charged: GHS0.00.</p></div>
-        <div class="chat-message from-bot"><div class="bubble"><p>💸 <mark><b data-count>GH₵60</b></mark> to <mark>Maame Kitchen</mark></p><p class="text-mute italic"><mark>Paid</mark> at <time></time></p></div></div>
-        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">for Ama<span class="reaction">👍</span></div></div>
-        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">/owed</div></div>
-        <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Who owes you 🤝</p><p class="mt-2"><mark><b>Ama</b> owes you <b data-count>GH₵60</b></mark></p><p class="text-mute italic">1 payment</p></div></div>
+      <div data-scene="balance">
+        <div class="chat-message from-me"><div class="bubble bubble-mine">balance</div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Your balance 🏦</p><p class="mt-2">You have <b data-count>GH₵1,262</b> in total.</p><p class="mt-2"><b>Cash:</b> <span data-count>GH₵230</span></p><p><b>MTN MoMo:</b> <span data-count>GH₵1,032</span></p></div></div>
       </div>
       <div data-scene="fees">
         <div class="notice"><p>Payment made for <mark>GHS 500.00</mark> to <mark>YAW BOATENG</mark> Current Balance: GHS 828.25. Transaction ID: 4820022741. Fee charged: <mark>GHS3.75</mark>.</p></div>
-        <div class="chat-message from-bot"><div class="bubble"><p>💸 <b data-count>GH₵500</b> to Yaw Boateng</p><p class="text-mute italic">Sent at <time></time>, <mark>fee <b data-count>GH₵3.75</b></mark></p></div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p>#6 💸 <b data-count>GH₵500</b> to Yaw Boateng</p><p class="text-mute italic">Sent at <time></time>, <mark>fee <b data-count>GH₵3.75</b></mark></p></div><div class="card-buttons" aria-hidden="true"><span>More</span></div></div>
       </div>
       <div data-scene="food">
         <div class="chat-message from-me"><div class="bubble bubble-mine">How much did I spend on food this month?</div></div>
@@ -216,14 +212,15 @@
       </div>
       <div data-scene="summary">
         <div class="chat-message from-me"><div class="bubble bubble-mine">/summary</div></div>
-        <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Your summary 📊</p><p class="text-mute italic">This month, 48 payments</p><p class="mt-2"><b>Money in:</b> <span data-count>GH₵4,250</span></p><p><b>Money out:</b> <span data-count>GH₵2,918</span></p><p class="mt-2"><b>Balance:</b> <span data-count>GH₵1,332</span></p></div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Your summary 📊</p><p class="text-mute italic">This month, 48 payments</p><p class="mt-2"><b>Money in:</b> <span data-count>GH₵4,250</span></p><p><b>Money out:</b> <span data-count>GH₵2,918</span></p><p class="mt-2"><b>Balance now:</b> <span data-count>GH₵1,332</span></p></div></div>
       </div>
       <div data-scene="budget">
         <div class="chat-message from-me"><div class="bubble bubble-mine">set my food budget to 500</div></div>
-        <div class="chat-message from-bot"><div class="bubble">Budget set: 🍲 Food, <b>GH₵500</b> 🎯</div></div>
+        <div class="chat-message from-bot"><div class="bubble">Set the 🍲 Food budget to GH₵500?</div><div class="card-buttons" aria-hidden="true"><span data-tap>✅ Yes</span><span>No</span></div></div>
+        <div class="chat-message from-bot" data-edits><div class="bubble">Budget set: 🍲 Food, GH₵500.</div><div class="card-buttons" aria-hidden="true"><span>↩️ Undo</span></div></div>
         <div class="notice"><p>Your <mark>payment</mark> of <mark>GHS 35.00</mark> to <mark>ESI ENTERPRISE</mark> has been completed. Your new balance: GHS 1,332.00. Fee was GHS 0.00. Financial Transaction Id: 4820024102.</p></div>
-        <div class="chat-message from-bot"><div class="bubble"><p>💸 <mark><b data-count>GH₵35</b></mark> to <mark>Esi Enterprise</mark></p><p class="text-mute italic"><mark>Paid</mark> at <time></time>, 🍲 Food</p></div></div>
-        <div class="chat-message from-bot"><div class="bubble">Heads up 👀 You've used <mark><b>82%</b></mark> of your 🍲 Food budget: GH₵412.50 of GH₵500.</div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p>#7 💸 <mark><b data-count>GH₵35</b></mark> to <mark>Esi Enterprise</mark></p><p class="text-mute italic"><mark>Paid</mark> at <time></time>, 🍲 Food</p></div><div class="card-buttons" aria-hidden="true"><span>More</span></div></div>
+        <div class="chat-message from-bot"><div class="bubble">Heads up. You've used <mark><b>82%</b></mark> of your 🍲 Food budget: GH₵412.50 of GH₵500.</div><div class="card-buttons" aria-hidden="true"><span>OK</span><span>⬆️ Raise it</span></div></div>
       </div>
     </template>
 
@@ -239,11 +236,11 @@
           <a class="qr-link"></a>
         </div>
         <div>
-          <h2 class="text-[20px] leading-snug font-semibold text-balance">Scan to open tally in Telegram</h2>
+          <h2 class="text-[20px] leading-snug font-semibold text-balance">Scan to chat with Afua</h2>
           <ol class="setup-steps">
-            <li><b>Say hello.</b> tally walks you through the setup in the chat.</li>
+            <li><b>Say hello.</b> Afua walks you through the setup in the chat.</li>
             <li><b>Connect your phone once.</b> A small app on Android or a shortcut on iPhone.</li>
-            <li><b>Spend as usual.</b> Every payment shows up in your chat.</li>
+            <li><b>Spend as usual.</b> Every payment shows up in your chat. If a card has buttons, you can type yes or nah instead.</li>
           </ol>
           <p class="setup-note mt-4">It takes about five minutes. Only you see your money. <button type="button" popovertarget="privacy">Privacy</button></p>
         </div>
@@ -271,7 +268,7 @@
           </details>
           <details name="faq">
             <summary>Which banks and wallets work?</summary>
-            <div class="faq-answer"><p>MTN MoMo, Telecel Cash and Ecobank for now. Payments from other banks aren't recorded yet.</p></div>
+            <div class="faq-answer"><p>MTN MoMo, Telecel Cash and SMS from your bank. MTN MoMo is the best tested. For SMS it doesn't know yet, Google Gemini helps read them, and tally gets better at each bank as more are added.</p></div>
           </details>
           <details name="faq">
             <summary>Does it work on iPhone and Android?</summary>
@@ -280,6 +277,10 @@
           <details name="faq">
             <summary>What if it gets something wrong?</summary>
             <div class="faq-answer"><p>Tap Fix on the payment to correct it. You can also ask in the chat: tally shows you the change first, and nothing changes until you tap Yes.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Is an SMS proof I've been paid?</summary>
+            <div class="faq-answer"><p>No. An SMS isn't proof that money arrived. Check *170# or your bank app before you hand over goods or cash.</p></div>
           </details>
           <details name="faq">
             <summary>How do I stop or delete everything?</summary>

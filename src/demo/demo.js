@@ -2,7 +2,7 @@ import { reducedMotion, wait } from "../motion.js";
 import { createChat } from "./chat.js";
 import { throwIcon } from "./throw-icon.js";
 
-const OPENING = ["payments", "file", "where"];
+const OPENING = ["payments", "where"];
 const OPENING_PAUSE_MS = 1200;
 const CLOCK_MS = 5000;
 
