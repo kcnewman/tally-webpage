@@ -28,12 +28,17 @@
 .mark.is-near {
   opacity: 0.25;
 }
+/* The wave when a payment lands: quick to light, slower to fade */
+.mark.is-lit {
+  opacity: 0.5;
+  transition-duration: 0.2s;
+}
 .mark path {
   scale: 0.65;
   stroke-dasharray: 1;
   transition: scale 0.5s var(--glide-out);
 }
-.mark.is-near path {
+.mark:is(.is-near, .is-lit) path {
   scale: 0.78;
 }
 @media (width < 48rem) {

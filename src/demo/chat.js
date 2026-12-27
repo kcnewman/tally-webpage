@@ -26,6 +26,7 @@ export function createChat(chat, scenes) {
   history.append(track);
   chat.append(history);
   const slideUp = createSlide(track);
+  track.append(...copyScene(scenes, "start")); // so the chat never opens empty
 
   const scrolledUp = () => -history.scrollTop; // the list is reversed: 0 is the newest message
   const toNewest = (rise = 0) => {
@@ -86,7 +87,7 @@ export function createChat(chat, scenes) {
 
   return async function play(name, signal, options) {
     if (!options.byItself) toNewest();
-    const messages = [...scenes.content.querySelector(`[data-scene="${name}"]`).children].map(prepare);
+    const messages = copyScene(scenes, name);
     for (const message of messages) {
       const edits = message.hasAttribute("data-edits");
       const fromBot = message.classList.contains("from-bot") && !edits;
@@ -98,6 +99,10 @@ export function createChat(chat, scenes) {
       else await send(message, signal);
     }
   };
+}
+
+function copyScene(scenes, name) {
+  return [...scenes.content.querySelector(`[data-scene="${name}"]`).children].map(prepare);
 }
 
 /** Copies a message from the template and adds what every message of its kind has. */

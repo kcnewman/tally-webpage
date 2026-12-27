@@ -21,16 +21,18 @@ setUpFaq(document.querySelector(".faq"));
 setUpPhoneQr(document.getElementById("phone-qr"), document.querySelector(".try-button"));
 
 const intro = playIntro(document.querySelector(".intro"), document.querySelector("main"));
-setUpDemo(document.querySelector(".demo"), document.getElementById("scenes"), intro);
+let marks;
+const countTryNow = reducedMotion ? [] : [...document.querySelectorAll(".try-button")].map(setUpTryButton);
+setUpDemo(document.querySelector(".demo"), document.getElementById("scenes"), intro, {
+  onPayment: (x, y) => marks?.wave(x, y),
+  // The page's question has just been answered: lead the eye to the button
+  onPlayed: (scene) => scene === "where" && countTryNow.forEach((replay) => replay()),
+});
 setUpChipDrift(document.querySelector(".chips"));
 
-let marks;
 intro.then(() => (marks = setUpMarks(document.querySelector(".pattern"))));
 
-if (!reducedMotion) {
-  setUpRipples();
-  for (const button of document.querySelectorAll(".try-button")) setUpTryButton(button);
-}
+if (!reducedMotion) setUpRipples();
 if (finePointer && !reducedMotion) {
   setUpTracker(document.querySelector(".tracker"), (x, y) => marks?.light(x, y));
   setUpLogo(document.querySelector("header .logo"));

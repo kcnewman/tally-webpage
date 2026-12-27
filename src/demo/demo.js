@@ -6,8 +6,8 @@ const OPENING = ["payments", "where"];
 const OPENING_PAUSE_MS = 1200;
 const CLOCK_MS = 5000;
 
-/** Plays the opening story once the page is ready, then a scene for every button tapped. */
-export function setUpDemo(demo, scenes, ready) {
+/** Plays the opening story once the page is ready, then a scene for every button tapped. Tells the page where a payment lands and when a scene ends. */
+export function setUpDemo(demo, scenes, ready, { onPayment, onPlayed }) {
   const chat = demo.querySelector(".chat");
   const screen = demo.querySelector(".phone-screen");
   const play = createChat(chat, scenes);
@@ -23,7 +23,12 @@ export function setUpDemo(demo, scenes, ready) {
     const landed = startsWithSms && source && !reducedMotion && throwIcon(source.firstElementChild, screen, signal);
     for (const chip of chips) chip.classList.add("is-playing");
     await landed;
+    if (startsWithSms) {
+      const { left, top, width } = screen.getBoundingClientRect();
+      onPayment(left + width / 2, top);
+    }
     await play(name, signal, { byItself });
+    onPlayed(name);
     for (const chip of chips) chip.classList.remove("is-playing");
   };
 

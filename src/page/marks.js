@@ -2,6 +2,8 @@ import { reducedMotion, wait } from "../motion.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const REACH = 190; // how far the mouse lights marks, in px
+const WAVE_PX_PER_MS = 0.55;
+const WAVE_LIT_MS = 420;
 
 const between = (low, high) => low + Math.random() * (high - low);
 
@@ -34,6 +36,16 @@ export function setUpMarks(pattern) {
     light(clientX, clientY) {
       const { left, top } = pattern.getBoundingClientRect();
       for (const { group, x, y } of marks) group.classList.toggle("is-near", Math.hypot(left + x - clientX, top + y - clientY) < REACH);
+    },
+    /** Lights the marks one after another, rolling outwards from a point. */
+    wave(clientX, clientY) {
+      if (reducedMotion) return;
+      const { left, top } = pattern.getBoundingClientRect();
+      for (const { group, x, y } of marks) {
+        const delay = Math.hypot(left + x - clientX, top + y - clientY) / WAVE_PX_PER_MS;
+        setTimeout(() => group.classList.add("is-lit"), delay);
+        setTimeout(() => group.classList.remove("is-lit"), delay + WAVE_LIT_MS);
+      }
     },
   };
 }

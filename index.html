@@ -56,7 +56,7 @@
     <main class="relative isolate flex h-svh min-h-[620px] flex-col overflow-hidden">
       <div class="pattern" aria-hidden="true"></div>
 
-      <header class="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
+      <header class="mx-auto flex w-full max-w-[max(1200px,76vw)] items-center justify-between px-6 py-5 md:px-10">
         <span class="logo text-[26px] text-brand" role="img" aria-label="tally">
           <span aria-hidden="true">ta</span><span aria-hidden="true" class="logo-ll"><span>l</span><span>l</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span><span aria-hidden="true">y</span>
         </span>
@@ -71,7 +71,7 @@
       </header>
 
       <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] lg:pt-[4.5svh] text-center md:px-10">
-        <div class="relative text-[min(36px,9vw)] leading-[1.05] font-[650] tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[clamp(42px,6.6svh,60px)]">
+        <div class="relative text-[min(36px,9vw)] leading-[1.05] font-[650] tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[clamp(44px,min(7.6svh,5.8vw),108px)]">
           <h1 class="headline">
             <span class="word">Where</span> <span class="word">did</span> <span class="word">all</span> <span class="word">your</span>
             <span class="word struck">money</span> <span class="word">go?</span>
@@ -89,7 +89,7 @@
             </p>
           </div>
         </div>
-        <p class="reveal mt-3 lg:mt-4 max-w-[440px] text-[14.5px] leading-normal text-mute sm:text-[16px] lg:max-w-[860px]" style="--delay: 420ms">
+        <p class="reveal mt-3 lg:mt-4 max-w-[440px] text-[14.5px] leading-normal text-mute sm:text-[16px] lg:max-w-none lg:text-[clamp(16px,1.9svh,24px)]" style="--delay: 420ms">
           tally reads your MoMo and bank SMS and tells you, right inside Telegram.
         </p>
 
@@ -106,7 +106,7 @@
         </div>
         <p class="reveal on-touch mt-3 text-[12.5px] text-mute" style="--delay: 560ms">Set up once in about five minutes, then spend as usual</p>
 
-        <p class="reveal mt-3 max-md:short:hidden text-[11.5px] whitespace-nowrap text-mute sm:text-[12.5px]" style="--delay: 600ms">
+        <p class="reveal mt-3 max-md:short:hidden text-[11.5px] whitespace-nowrap text-mute sm:text-[12.5px] lg:text-[clamp(12.5px,1.45svh,18px)]" style="--delay: 600ms">
           Works with <b class="font-semibold text-ink/80">MTN MoMo</b>, <b class="font-semibold text-ink/80">Telecel Cash</b> and <b class="font-semibold text-ink/80">your bank</b>
         </p>
         <div class="reveal demo" style="--delay: 680ms; --rise-distance: 80px">
@@ -165,11 +165,19 @@
           </div>
         </div>
       </section>
+
+      <footer class="reveal page-foot" style="--delay: 1000ms">
+        <span>© 2026 tally</span>
+        <span>Built by <a href="https://github.com/kcnewman/tally-webpage" target="_blank" rel="noopener">Cecil</a> with <span role="img" aria-label="love">❤️</span></span>
+      </footer>
     </main>
 
     <div class="tracker" aria-hidden="true"></div>
 
     <template id="scenes">
+      <div data-scene="start">
+        <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">You're all set 🎉</p><p class="mt-2">Your phone is connected. I'll message you whenever money moves.</p></div><div class="card-buttons" aria-hidden="true"><span>📅 Today</span><span>🙋 Help</span></div></div>
+      </div>
       <div data-scene="payments">
         <div class="notice"><p>Your <mark>payment</mark> of <mark>GHS 35.00</mark> to <mark>ESI ENTERPRISE</mark> has been completed. Your new balance: GHS 1,332.00. Fee was GHS 0.00. Financial Transaction Id: 4820017763.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>#1 💸 <mark><b data-count>GH₵35</b></mark> to <mark>Esi Enterprise</mark></p><p class="text-mute italic"><mark>Paid</mark> at <time></time></p></div><div class="card-buttons" aria-hidden="true"><span>More</span></div></div>
@@ -276,7 +284,7 @@
           </details>
           <details name="faq">
             <summary>What if it gets something wrong?</summary>
-            <div class="faq-answer"><p>Tap Fix on the payment to correct it. You can also ask in the chat: tally shows you the change first, and nothing changes until you tap Yes.</p></div>
+            <div class="faq-answer"><p>Tap "Fix" on the payment to correct it. You can also ask in the chat: tally shows you the change first, and nothing changes until you tap "Yes".</p></div>
           </details>
           <details name="faq">
             <summary>Is an SMS proof I've been paid?</summary>
@@ -284,12 +292,13 @@
           </details>
           <details name="faq">
             <summary>How do I stop or delete everything?</summary>
-            <div class="faq-answer"><p>Pause in /settings stops tracking for a while. Delete all in /help removes your account and your data, and copies in backups are gone within 30 days.</p></div>
+            <div class="faq-answer"><p>"Pause" in /settings stops tracking for a while. "Delete all" in /help removes your account and your data, and copies in backups are gone within 30 days.</p></div>
           </details>
           <details name="faq">
             <summary>Can I join now?</summary>
             <div class="faq-answer"><p>tally is invite-only while we test it with friends, so you need an invite link to start.</p></div>
           </details>
+          <p class="faq-foot"><span>© 2026 tally</span><span>Built by <a href="https://github.com/kcnewman/tally-webpage" target="_blank" rel="noopener">Cecil</a> with <span role="img" aria-label="love">❤️</span></span></p>
         </div>
       </div>
     </div>
@@ -301,12 +310,12 @@
       <h2 class="dialog-title">Privacy</h2>
       <div class="dialog-body">
         <!-- Mirrors PRIVACY.md in the bot repo, with "tally" for "Afua" -->
-        <p class="text-[14px] text-mute">Version 5</p>
+        <p class="text-[14px] text-mute">v5.00</p>
         <ul class="privacy-summary">
           <li><b>Only you see your money.</b> No ads, never sold, never shown to other users.</li>
           <li><b>Google Gemini helps read.</b> It gets SMS tally can't read, amounts included, and messages you type.</li>
           <li><b>Raw SMS are deleted after 90 days.</b> Backups are kept for 30 days.</li>
-          <li><b>Export or delete everything</b> any time, from /help in the bot.</li>
+          <li><b>You can export or delete everything.</b> Do it any time from /help in the bot.</li>
         </ul>
         <div class="dialog-text">
           <p>This notice explains what tally collects, why, who receives it, how long it is kept and what you can do about it. tally asks you to agree to it before reading any of your SMS.</p>
@@ -321,20 +330,21 @@
           <p>Your data is used only to record, organise and explain your own spending to you. tally has no ads. Your data is never sold, and it is never shown to other users. If you and a friend both agree when one invites the other, each of you sees the other's first name. Nothing else is shared between users.</p>
           <h3>3. Who receives your data</h3>
           <ul>
-            <li><b>tally's server</b> receives everything in section 1, to provide the service.</li>
-            <li><b>Google (Gemini API)</b> receives the text of an SMS tally cannot read, and messages you type, with the date, your currency, the names of your categories and budgets, and for a follow-up your previous message. This is to read the SMS or understand your message.</li>
-            <li><b>Telegram</b> receives your chat with tally, to carry the messages.</li>
+            <li><b>tally's server:</b> everything in section 1, to provide the service.</li>
+            <li><b>Google (Gemini API):</b> the text of an SMS tally cannot read, and messages you type, with the date, your currency, the names of your categories and budgets, and for a follow-up your previous message. This is to read the SMS or understand your message.</li>
+            <li><b>Telegram:</b> your chat with tally, to carry the messages.</li>
           </ul>
           <p>Your amounts, payees, notes, balances and SMS are never sent with a message you type. tally uses Google's free tier, under which Google may use what it receives to improve its products: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google's Gemini API terms</a>.</p>
           <h3>4. Who can view it</h3>
           <p>Only you can view your data in tally.</p>
-          <p>When you report a problem, support staff can see limited details of your account: when your payments happened, their type, and whether your SMS arrived and were read. They never see amounts, payees, notes, balances, SMS text or your key. This access covers only the account being helped, and every access is logged. The server administrator has technical access to the server.</p>
+          <p>When you report a problem, support staff can see limited details of your account: when your payments happened, their type, and whether your SMS arrived and were read. They never see amounts, payees, notes, balances, SMS text or your key. This access covers only the account being helped, and every access is logged.</p>
+          <p>The person who runs tally's server can technically reach the data on it, but only uses that access to keep tally running.</p>
           <h3>5. How it is protected</h3>
           <p>Your data is kept in a private database. Each account can reach only its own data, enforced by the database itself. Backups are encrypted. Your phone's key is stored only as a one-way hash.</p>
           <h3>6. How long it is kept</h3>
           <ul>
             <li><b>Raw SMS text:</b> 90 days.</li>
-            <li><b>Outlines of SMS tally cannot read</b> (numbers and names removed): 90 days.</li>
+            <li><b>Outlines of SMS tally cannot read, with numbers and names removed:</b> 90 days.</li>
             <li><b>Payments, categories, notes, budgets and your messages to tally:</b> until you delete them or your account.</li>
             <li><b>Access and login logs:</b> 90 days.</li>
             <li><b>Backups:</b> 30 days.</li>
@@ -342,10 +352,10 @@
           <p>SMS from personal phone numbers are not kept. Outlines are used, counted across users, only to add support for new banks and SMS formats.</p>
           <h3>7. Your rights</h3>
           <ul>
-            <li><b>See and copy</b> your data: Export in /help.</li>
-            <li><b>Correct</b> it: Fix and What for? on any payment.</li>
-            <li><b>Pause</b> tracking: Pause in /settings. Nothing from your SMS is stored while paused.</li>
-            <li><b>Delete</b> everything: Delete all in /help. Copies in backups expire within 30 days. tally keeps only a one-way fingerprint of your Telegram ID, so a restored backup cannot bring your account back.</li>
+            <li><b>See and copy your data:</b> tap "Export" in /help.</li>
+            <li><b>Correct your data:</b> tap "Fix" or "What for?" on any payment.</li>
+            <li><b>Pause tracking:</b> tap "Pause" in /settings. Nothing from your SMS is stored while paused.</li>
+            <li><b>Delete everything:</b> tap "Delete all" in /help. Copies in backups expire within 30 days. tally keeps only a one-way fingerprint of your Telegram ID, so a restored backup cannot bring your account back.</li>
             <li><b>Withdraw consent:</b> decline an updated notice, or delete your account.</li>
           </ul>
           <h3>8. Changes</h3>

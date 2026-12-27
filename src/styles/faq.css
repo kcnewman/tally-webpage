@@ -51,6 +51,13 @@
 .faq p + p {
   margin-top: -0.375rem;
 }
+.faq .faq-foot {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-line);
+  padding: 0.875rem 0 0;
+  font-size: 12.5px;
+}
 .faq p button {
   text-decoration: underline;
   text-underline-offset: 3px;
